@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.NAFAS | نفس — مبادرة حماية البيئة</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#0c1218',
+                        surface: '#121a23',
+                        surfaceHover: '#17212c',
+                        forest: '#22c55e',
+                        sage: '#4ade80',
+                        sunAmber: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col editorial-bg selection:bg-forest selection:text-slate-950">
+
+    <!-- ==================== HEADER / TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 w-full bg-[#0c1218]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo: .NAFAS -->
+            <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+                <span class="w-8 h-8 rounded-lg bg-forest/15 border border-forest/30 flex items-center justify-center text-sage">
+                    <i class="fa-solid fa-leaf text-sm"></i>
+                </span>
+                <span class="font-english text-2xl font-extrabold tracking-tight text-white" dir="ltr">
+                    <span class="text-sage">.</span>NAFAS
+                </span>
+            </a>
+
+            <!-- Exactly 4 Clean Navigation Links (Desktop) -->
+            <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 text-sm font-semibold">
+                <a href="#home" class="text-sage transition-colors" data-i18n="nav_home">الرئيسية</a>
+                <a href="#problems" class="text-slate-300 hover:text-white transition-colors" data-i18n="nav_problems">المشكلات البيئية</a>
+                <a href="#solutions" class="text-slate-300 hover:text-white transition-colors" data-i18n="nav_solutions">الحلول</a>
+                <a href="#about" class="text-slate-300 hover:text-white transition-colors" data-i18n="nav_about">عن المبادرة</a>
+            </nav>
+
+            <!-- Subtle Language Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-2.5">
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover hairline-border text-xs font-bold text-slate-200 hover:text-sage transition-colors cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-sage"></i>
+                    <span id="langBtnText">عربي / EN</span>
+                </button>
+
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 rounded-lg bg-surface hairline-border text-slate-200">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0c1218] px-4 py-3 space-y-1.5 text-sm font-semibold">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sage bg-forest/10" data-i18n="nav_home">الرئيسية</a>
+            <a href="#problems" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/5" data-i18n="nav_problems">المشكلات البيئية</a>
+            <a href="#solutions" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/5" data-i18n="nav_solutions">الحلول</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/5" data-i18n="nav_about">عن المبادرة</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION: REALISTIC ORBIT + BILINGUAL ISSUES ==================== -->
+    <main id="home" class="flex-grow">
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            
+            <!-- Clean Two-Column Editorial Hero -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Visual Centerpiece: Realistic Earth Orbiting the Sun -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="solar-stage">
+                        <!-- Sun at Center -->
+                        <div class="sun-core" title="The Sun • الشمس"></div>
+
+                        <!-- Dashed Orbit Path & Rotating Earth -->
+                        <div id="orbitTrack" class="orbit-track">
+                            <div class="earth-carrier">
+                                <div class="earth-sphere" title="Planet Earth • كوكب الأرض"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subtle Orbit Play/Pause Caption -->
+                    <div class="mt-3 flex items-center gap-3 text-xs text-slate-400">
+                        <span data-i18n="orbit_caption">دوران الأرض حول الشمس • Earth Orbiting the Sun</span>
+                        <button onclick="toggleOrbit()" id="orbitToggleBtn" class="px-2.5 py-1 rounded-md bg-surface hover:bg-surfaceHover hairline-border text-slate-300 hover:text-white transition-colors cursor-pointer">
+                            <i id="orbitIcon" class="fa-solid fa-pause text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right/Left Column: Title + Bilingual Environmental Issue Tags + Detail Card -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/10 border border-forest/25 text-sage text-xs font-bold mb-4">
+                            <i class="fa-solid fa-seedling"></i>
+                            <span data-i18n="hero_tag">مبادرة .NAFAS البيئية • Environmental Initiative</span>
+                        </span>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight mb-3" data-i18n="hero_title">
+                            كوكب واحد يدور حول الشمس.. فلنحافظ على نَفَسه
+                        </h1>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+                            استكشف أبرز المشاكل المؤثرة على البيئة باللغتين العربية والإنجليزية. اضغط على أي مشكلة لمعرفة تأثيرها الحقيقي على كوكب الأرض.
+                        </p>
+                    </div>
+
+                    <!-- 5 Bilingual Environmental Issue Tags -->
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 mb-2.5 flex items-center justify-between">
+                            <span data-i18n="issues_label">المشاكل المؤثرة على البيئة (عربي / English):</span>
+                        </div>
+                        <div id="issueTagsContainer" class="flex flex-wrap gap-2.5">
+                            <!-- Populated cleanly via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Clean Bilingual Detail Card (Updates smoothly on click) -->
+                    <div id="issueDetailBox" class="rounded-2xl bg-surface hairline-border p-5 sm:p-6 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <span id="detailIconWrap" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-sunAmber">
+                                    <i class="fa-solid fa-temperature-half"></i>
+                                </span>
+                                <div>
+                                    <h2 id="detailTitleAr" class="text-base sm:text-lg font-extrabold text-white">التغير المناخي</h2>
+                                    <p id="detailTitleEn" class="font-english text-xs sm:text-sm font-semibold text-sage" dir="ltr">Climate Change</p>
+                                </div>
+                            </div>
+                            <span id="detailMetric" class="font-english text-xs font-semibold px-3 py-1 rounded-full bg-white/5 text-slate-300 hairline-border">
+                                +1.45°C Global Warming
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+                            <p id="detailDescAr" class="text-slate-200" dir="rtl">
+                                ارتفاع درجات حرارة الأرض نتيجة زيادة انبعاثات الغازات الدفيئة، مما يؤدي إلى ذوبان الجليد القطبي وتغيرات مناخية حادة.
+                            </p>
+                            <p id="detailDescEn" class="text-slate-300 font-english" dir="ltr">
+                                Rising global temperatures caused by greenhouse gas emissions, leading to polar ice melt and extreme weather patterns.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: ENVIRONMENTAL ISSUES OVERVIEW (المشكلات البيئية) ==================== -->
+        <section id="problems" class="border-t border-white/10 bg-[#0a0f14] py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="text-xs font-bold text-sage uppercase tracking-wider font-english">ENVIRONMENTAL ISSUES</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 mb-2" data-i18n="sec_problems_title">
+                        المشكلات البيئية المؤثرة على كوكبنا
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="sec_problems_desc">
+                        نظرة واضحة ومبسطة لأهم خمسة تحديات تواجه البيئة اليوم باللغتين العربية والإنجليزية.
+                    </p>
+                </div>
+
+                <div id="problemsOverviewGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: PRACTICAL SOLUTIONS (الحلول) ==================== -->
+        <section id="solutions" class="border-t border-white/10 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="text-xs font-bold text-sunAmber uppercase tracking-wider font-english">PRACTICAL SOLUTIONS</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 mb-2" data-i18n="sec_solutions_title">
+                        الحلول العملية لحماية البيئة
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="sec_solutions_desc">
+                        خطوات واقعية يمكن للأفراد والمجتمعات تطبيقها لتقليل التلوث واستعادة التوازن الطبيعي.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-surface hairline-border">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-sunAmber text-lg mb-4">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="sol_1_title">التحول للطاقة النظيفة</h3>
+                        <p class="font-english text-xs font-semibold text-sage mb-3" dir="ltr">Clean & Solar Energy</p>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="sol_1_desc">
+                            الاعتماد على الطاقة الشمسية وطاقة الرياح بدلاً من الوقود الأحفوري لتقليل الانبعاثات الكربونية في الهواء.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-surface hairline-border">
+                        <div class="w-11 h-11 rounded-xl bg-forest/15 border border-forest/25 flex items-center justify-center text-sage text-lg mb-4">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="sol_2_title">التشجير وزيادة المساحات الخضراء</h3>
+                        <p class="font-english text-xs font-semibold text-sage mb-3" dir="ltr">Reforestation & Green Spaces</p>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="sol_2_desc">
+                            زراعة الأشجار وحماية الغابات لامتصاص ثاني أكسيد الكربون وتحسين جودة الهواء ومكافحة التصحر.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-surface hairline-border">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 text-lg mb-4">
+                            <i class="fa-solid fa-recycle"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="sol_3_title">إعادة التدوير وترشيد الاستهلاك</h3>
+                        <p class="font-english text-xs font-semibold text-sage mb-3" dir="ltr">Recycling & Water Conservation</p>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="sol_3_desc">
+                            تقليل النفايات البلاستيكية وإعادة تدويرها، واستخدام تقنيات ذكية للحفاظ على كل قطرة مياه عذبة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: ABOUT .NAFAS (عن المبادرة) ==================== -->
+        <section id="about" class="border-t border-white/10 bg-[#0a0f14] py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-2xl bg-surface hairline-border p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <span class="font-english text-xs font-bold text-sage tracking-wider uppercase">ABOUT .NAFAS</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 mb-3" data-i18n="about_title">
+                            عن مبادرة .NAFAS — نَفَس جديد لكوكب الأرض
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_desc">
+                            مبادرة .NAFAS هي منصة توعوية تهدف إلى تبسيط المفاهيم البيئية وعرض المشكلات التي تهدد كوكب الأرض بأسلوب بصري واضح باللغتين العربية والإنجليزية، لتشجيع الشباب والمجتمع على المشاركة الإيجابية في حماية البيئة.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0">
+                        <a href="#home" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest hover:bg-sage text-slate-950 font-bold text-sm transition-colors">
+                            <span data-i18n="back_top">العودة إلى مدار الكوكب</span>
+                            <i class="fa-solid fa-arrow-up text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== CLEAN MINIMAL FOOTER ==================== -->
+    <footer class="border-t border-white/10 py-6 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="font-english font-bold text-white" dir="ltr">
+                <span class="text-sage">.</span>NAFAS © 2026
+            </div>
+            <p data-i18n="footer_note">مبادرة حماية البيئة • نحو مستقبل أخضر ومستدام</p>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>
